@@ -1,16 +1,87 @@
-# React + Vite
+# AI Workspace — Premium Web-Native AI Workbench
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AI Workspace is a premium, centralized browser-based developer dashboard housing eight modular AI utilities. Built with a sleek dark glassmorphic design system using React, Vite, and Tailwind CSS, it connects dynamically to live API endpoints (OpenAI / Hugging Face) or falls back to locally simulated offline engines.
 
-Currently, two official plugins are available:
+> [!IMPORTANT]
+> **Active Production Environment:** This project is under active production. API configurations are maintained client-side in browser `localStorage`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Interactive Tools & Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **ArtForge (AI Image Stylist)**
+   - Custom prompts image generator utilizing stable-diffusion/canvas layers.
+   - Adjust brightness, contrast, saturation, and blur in real time.
+   - Saves/downloads images with your visual adjustments baked directly into the PNG.
 
-## Expanding the ESLint configuration
+2. **ChromaGPT (Color Palette Synthesizer)**
+   - Generates 5-color harmonized palettes based on mood themes.
+   - Safely parses and resolves 3-digit and 6-digit hex codes.
+   - **Workspace Applier:** Instantly click "Apply to App" to override the entire application's color theme variables dynamically in real-time.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+3. **ByteCode (Code Translator)**
+   - Cross-language syntax translator (JavaScript, Python, C++, Go, Java).
+   - Custom single-pass regex syntax highlighter ensuring robust HTML output without markup corruption.
+
+4. **AetherVoice (Speech Assistant)**
+   - Browser Web Speech SpeechRecognition listener and SpeechSynthesis speaker.
+   - Features customized narrator voices selections (Nova, Nexus, Echo).
+   - Employs garbage-collection-safe refs preventing audio truncation on long replies.
+
+5. **PsycheAI (Sentiment Analyzer)**
+   - Real-time text tone diagnostic board.
+   - Computes complex lexical scores and renders them on an interactive HTML5 Canvas radar chart.
+
+6. **SynapseText (AI Summarizer)**
+   - Document condensing tool supporting multiple formats and narrative tones.
+   - Output box renders in a fully editable textarea for manual fine-tuning.
+
+7. **BioMorph (Profile Wizard)**
+   - Career bios, elevator pitches, and resume introductory summaries builder.
+   - Renders in an editable copy block for quick editing.
+
+8. **PromptCraft (Prompt Optimizer)**
+   - Translates raw prompts drafts into rich, structured instruction templates utilizing subject-based personas and negative constraints.
+
+---
+
+## 🛠️ Tech Stack & Architecture
+
+- **Core Framework:** React 19 + Vite 8 (Hot Module Replacement)
+- **Styling:** Tailwind CSS v3 (Custom spacing/color variables maps) + Vanilla CSS glassmorphic tokens in `src/index.css`
+- **Icons:** Lucide React
+- **Browser APIs:** HTML5 Canvas, Web Speech Synthesis & Recognition, LocalStorage API
+
+---
+
+## 💻 Developer Setup & Installation
+
+### 1. Clone & Install Dependencies
+First, install the package dependencies:
+```bash
+npm install
+```
+
+### 2. Run the Development Server
+Start the Vite HMR server locally:
+```bash
+npm run dev
+```
+
+### 3. Build for Production
+Bundle and optimize assets for deployment:
+```bash
+npm run build
+```
+
+### 4. Run Linter
+Verify code style consistency and compliance:
+```bash
+npm run lint
+```
+
+---
+
+## 🔐 API Security & Quotas
+- API keys (OpenAI / Hugging Face) are stored entirely in your local browser storage. They never transit through intermediate servers.
+- A daily compute quota is enforced locally (default: 50 runs per day) to manage rate limits. Reset usage counts inside the **Config Settings** drawer in the sidebar.
