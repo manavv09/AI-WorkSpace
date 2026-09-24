@@ -8,6 +8,7 @@ function hslToHex(h, s, l) {
   return `#${f(0)}${f(8)}${f(4)}`;
 }
 
+
 function isLight(hex) {
   let c = hex.replace('#', '');
   if (c.length === 3) {

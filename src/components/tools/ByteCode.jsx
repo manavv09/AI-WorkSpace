@@ -9,7 +9,8 @@ export default function ByteCode({ onClose }) {
   const [loading, setLoading] = useState(false);
   const [source, setSource] = useState('javascript');
   const [target, setTarget] = useState('python');
-
+9
+  
   const translate = async () => {
     if (!code.trim()) { showToast('Enter a code snippet.', 'warning'); return; }
     incrementQuota(); setLoading(true); setOutput('');
@@ -75,6 +76,9 @@ export default function ByteCode({ onClose }) {
       <div className="px-6 py-4 border-b border-borderColor/12 flex justify-between items-center">
         <div className="flex items-center gap-3"><Code2 size={20} className="text-accentEmerald" /><h3 className="font-heading text-lg font-semibold">ByteCode — Code Translator</h3></div>
         <button onClick={onClose} className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-white/10 hover:text-white transition"><X size={18} /></button>
+      </div>
+      <div>
+        box
       </div>
       <div className="flex-grow overflow-y-auto p-6 grid grid-cols-[1.2fr_1fr] gap-6">
         <div className="flex flex-col gap-4">
